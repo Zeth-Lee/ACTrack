@@ -1,0 +1,21 @@
+experiment:
+  output_dir: outputs/actrack_em
+  random_seed: 0
+tracker:
+  tracker_type: actrack_em
+  actrack_em_phase1_checkpoint: weights/actrack_em_phase1.safetensors
+  actrack_em_phase2_checkpoint: weights/actrack_em_phase2.safetensors
+  actrack_em_device: cuda
+  actrack_em_dtype: float16
+motion:
+  sam3_root: third_party/sam3
+  sam3_checkpoint: weights/sam3.pt
+  sam3_min_obj_score_logits: 0.0
+  search_expand_ratio: 2.5  # RGB and RGB-language; RGB-X uses 1.5
+  perception_crop_factor: null  # inherit the matching tool's effective crop
+agent:
+  vllm_api_key_env: ARK_API_KEY
+  vlm_reprompt_gate_enabled: true
+  vlm_reprompt_gate_k: 5
+  vlm_reprompt_prompt_language: en
+  extend_branch: true  # Enable all three VLM trigger branches.
